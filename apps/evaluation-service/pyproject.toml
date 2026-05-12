@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aegis-evaluation-service"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "aegis-core",
+  "aegis-observability",
+  "fastapi>=0.115.0",
+  "uvicorn>=0.30.6",
+]
+
+[project.scripts]
+aegis-evaluation-service = "aegis.app.evaluation_service.main:run"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aegis"]

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aegis-ingestion-worker"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "aegis-core",
+  "aegis-observability",
+  "celery>=5.4.0",
+]
+
+[project.scripts]
+aegis-ingestion-worker = "aegis.app.ingestion_worker.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aegis"]

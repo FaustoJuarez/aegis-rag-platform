@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aegis-infrastructure"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "aegis-core",
+  "redis>=5.0.0",
+  "sqlalchemy>=2.0.34",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aegis"]

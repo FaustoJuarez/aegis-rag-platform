@@ -1,0 +1,131 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aegis-workspace"
+version = "0.1.0"
+description = "Production-grade RAG infrastructure workspace for AEGIS."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "celery>=5.4.0",
+  "fastapi>=0.115.0",
+  "httpx>=0.27.0",
+  "mypy>=1.11.0",
+  "opentelemetry-api>=1.27.0",
+  "opentelemetry-exporter-otlp>=1.27.0",
+  "opentelemetry-instrumentation-fastapi>=0.48b0",
+  "opentelemetry-instrumentation-logging>=0.48b0",
+  "opentelemetry-sdk>=1.27.0",
+  "pre-commit>=3.8.0",
+  "prometheus-client>=0.21.0",
+  "pydantic>=2.9.0",
+  "pydantic-settings>=2.5.0",
+  "pytest>=8.3.0",
+  "pytest-cov>=5.0.0",
+  "redis>=5.0.0",
+  "ruff>=0.6.0",
+  "sqlalchemy>=2.0.34",
+  "uvicorn>=0.30.6",
+]
+
+[tool.uv]
+package = false
+default-groups = ["dev"]
+
+[tool.uv.workspace]
+members = [
+  "apps/*",
+  "packages/*",
+]
+
+[tool.uv.sources]
+aegis-api-gateway = { workspace = true }
+aegis-core = { workspace = true }
+aegis-embeddings = { workspace = true }
+aegis-evaluation = { workspace = true }
+aegis-evaluation-service = { workspace = true }
+aegis-ingestion = { workspace = true }
+aegis-ingestion-worker = { workspace = true }
+aegis-infrastructure = { workspace = true }
+aegis-observability = { workspace = true }
+aegis-reranking = { workspace = true }
+aegis-retrieval = { workspace = true }
+aegis-retrieval-service = { workspace = true }
+aegis-schemas = { workspace = true }
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+
+[tool.ruff.lint]
+select = [
+  "ASYNC",
+  "B",
+  "E",
+  "F",
+  "I",
+  "N",
+  "RUF",
+  "SIM",
+  "UP",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["N802", "N803", "N806"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true
+namespace_packages = true
+explicit_package_bases = true
+pretty = true
+show_error_codes = true
+files = ["apps", "packages", "tests"]
+exclude = ["^notebooks/"]
+mypy_path = [
+  "apps/api-gateway/src",
+  "apps/evaluation-service/src",
+  "apps/ingestion-worker/src",
+  "apps/retrieval-service/src",
+  "packages/core/src",
+  "packages/embeddings/src",
+  "packages/evaluation/src",
+  "packages/infrastructure/src",
+  "packages/ingestion/src",
+  "packages/observability/src",
+  "packages/reranking/src",
+  "packages/retrieval/src",
+  "packages/schemas/src",
+]
+
+[[tool.mypy.overrides]]
+module = ["celery.*", "prometheus_client.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+addopts = "--strict-config --strict-markers -ra --cov=apps --cov=packages --cov-report=term-missing"
+testpaths = ["tests"]
+markers = [
+  "architecture: import-boundary and package-ownership tests",
+  "integration: tests that exercise app or infrastructure integration points",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["apps", "packages"]
+
+[tool.coverage.report]
+skip_empty = true
+show_missing = true
+omit = ["*/py.typed", "*/__init__.py"]
